@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Wood World ICT</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- SheetJS for Excel export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="page-loader" id="page-loader">
+  <div class="big-spinner"></div>
+  <div style="color:var(--text-muted);font-size:0.9rem;">Loading admin panel…</div>
+</div>
+
+<div class="app-layout" id="app-layout" style="display:none;">
+
+  <!-- ── Admin Sidebar ─────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand"><div class="brand-icon">💻</div> Wood World ICT</div>
+      <div class="sidebar-user">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--dark-purple);font-size:0.9rem;border:2px solid var(--orange);">AD</div>
+        <div class="sidebar-user-info">
+          <div class="name">Administrator</div>
+          <div class="form-badge">Admin Panel</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">Overview</div>
+      <button class="sidebar-link active" data-section="dashboard"><span class="icon">📊</span> Dashboard</button>
+      <div class="sidebar-section-title" style="margin-top:0.75rem;">Manage</div>
+      <button class="sidebar-link" data-section="students"><span class="icon">👥</span> Students</button>
+      <button class="sidebar-link" data-section="notes"><span class="icon">📄</span> Notes</button>
+      <button class="sidebar-link" data-section="quizzes"><span class="icon">📝</span> Quizzes</button>
+      <button class="sidebar-link" data-section="exercises"><span class="icon">💡</span> Exercises</button>
+      <button class="sidebar-link" data-section="videocalls"><span class="icon">📹</span> Video Calls</button>
+      <div class="sidebar-section-title" style="margin-top:0.75rem;">Records</div>
+      <button class="sidebar-link" data-section="scores"><span class="icon">🏆</span> Quiz Scores</button>
+      <button class="sidebar-link" data-section="export"><span class="icon">📥</span> Export Data</button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" onclick="toggleTheme()" style="border-radius:var(--radius);width:100%;justify-content:flex-start;gap:0.5rem;padding:0.6rem 0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:0.875rem;">🌙 Toggle Dark Mode</button>
+      <button class="sidebar-link" id="logout-btn" style="color:rgba(255,100,100,0.85);"><span class="icon">🚪</span> Sign Out</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ── Main ──────────────────────────────────────────────── -->
+  <main class="main-content">
+    <div class="main-topbar">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+        <span class="main-topbar-title" id="topbar-title">Dashboard</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.5rem;">
+        <span class="badge badge-orange">Administrator</span>
+      </div>
+    </div>
+    <div class="main-body">
+
+      <!-- ── DASHBOARD ──────────────────────────────────────── -->
+      <section id="section-dashboard" class="admin-section fade-in">
+        <div class="stats-cards" id="stats-cards">
+          <div class="card stats-card"><div class="s-icon">👥</div><div class="s-num" id="stat-students">—</div><div class="s-label">Total Students</div></div>
+          <div class="card stats-card"><div class="s-icon">📄</div><div class="s-num" id="stat-notes">—</div><div class="s-label">Notes Uploaded</div></div>
+          <div class="card stats-card"><div class="s-icon">📝</div><div class="s-num" id="stat-quizzes">—</div><div class="s-label">Quizzes</div></div>
+          <div class="card stats-card"><div class="s-icon">💡</div><div class="s-num" id="stat-exercises">—</div><div class="s-label">Exercises</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <div class="card" style="padding:1.25rem;">
+            <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:0.75rem;">Students per Class</div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.875rem;font-weight:500;">Form One</span><span class="badge badge-purple" id="stat-f1">—</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.875rem;font-weight:500;">Form Two</span><span class="badge badge-orange" id="stat-f2">—</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.875rem;font-weight:500;">Form Three</span><span class="badge badge-purple" id="stat-f3">—</span></div>
+            </div>
+          </div>
+          <div class="card" style="padding:1.25rem;">
+            <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:0.75rem;">Quick Actions</div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <button class="btn btn-primary btn-sm" onclick="switchSection('notes')">+ Upload Notes</button>
+              <button class="btn btn-secondary btn-sm" onclick="switchSection('quizzes')">+ Add Quiz Link</button>
+              <button class="btn btn-outline btn-sm" onclick="switchSection('videocalls')">+ Schedule Video Call</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── STUDENTS ───────────────────────────────────────── -->
+      <section id="section-students" class="admin-section fade-in" style="display:none;">
+        <div class="section-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+          <div><h2>Students</h2><p>All registered students across all form classes.</p></div>
+          <div class="search-bar"><span class="search-icon">🔍</span><input type="text" id="student-search" placeholder="Search by name or form…" /></div>
+        </div>
+        <div class="table-wrap" id="students-table-wrap">
+          <table><thead><tr><th>Photo</th><th>Name</th><th>Class</th><th>Email</th><th>Joined</th><th>Action</th></tr></thead>
+          <tbody id="students-tbody"></tbody></table>
+        </div>
+        <div class="empty-state" id="students-empty" style="display:none;">
+          <div class="empty-icon">👥</div><h3>No students registered</h3><p>Students will appear here after they register.</p>
+        </div>
+      </section>
+
+      <!-- ── NOTES ──────────────────────────────────────────── -->
+      <section id="section-notes" class="admin-section fade-in" style="display:none;">
+        <div class="section-header"><h2>Notes</h2><p>Upload PDF, PowerPoint or Word files for students.</p></div>
+
+        <div class="card card-body" style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1rem;margin-bottom:1rem;">Upload New Note</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="upload-grid">
+            <div class="form-group">
+              <label class="form-label">Title</label>
+              <input class="form-control" type="text" id="note-title" placeholder="e.g. Chapter 1 — Introduction to ICT" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Class</label>
+              <select class="form-control" id="note-form">
+                <option value="1">Form One</option>
+                <option value="2">Form Two</option>
+                <option value="3">Form Three</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">File (PDF, PPT, PPTX, DOC, DOCX)</label>
+            <label class="file-upload-area" for="note-file">
+              <div style="font-size:1.5rem;margin-bottom:0.4rem;">📎</div>
+              <div id="note-file-name" style="font-size:0.875rem;color:var(--text-muted);">Click to select a file</div>
+              <input type="file" id="note-file" accept=".pdf,.ppt,.pptx,.doc,.docx" />
+            </label>
+          </div>
+          <div class="progress-bar-wrap hidden" id="note-upload-progress"><div class="progress-bar-fill" id="note-progress-bar"></div></div>
+          <button class="btn btn-primary" id="note-upload-btn">Upload Note</button>
+        </div>
+
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">Uploaded Notes</h3>
+        <div class="resource-grid" id="admin-notes-grid">
+          <div class="empty-state" id="admin-notes-empty" style="grid-column:1/-1;"><div class="empty-icon">📂</div><h3>No notes uploaded yet</h3></div>
+        </div>
+      </section>
+
+      <!-- ── QUIZZES ────────────────────────────────────────── -->
+      <section id="section-quizzes" class="admin-section fade-in" style="display:none;">
+        <div class="section-header"><h2>Quizzes</h2><p>Add Google Forms quiz links for each class.</p></div>
+        <div class="card card-body" style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1rem;margin-bottom:1rem;">Add Quiz Link</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="upload-grid">
+            <div class="form-group"><label class="form-label">Quiz Title</label><input class="form-control" type="text" id="quiz-title" placeholder="e.g. Chapter 2 Quiz" /></div>
+            <div class="form-group"><label class="form-label">Class</label><select class="form-control" id="quiz-form"><option value="1">Form One</option><option value="2">Form Two</option><option value="3">Form Three</option></select></div>
+          </div>
+          <div class="form-group"><label class="form-label">Description (optional)</label><input class="form-control" type="text" id="quiz-desc" placeholder="Brief description of what this quiz covers" /></div>
+          <div class="form-group"><label class="form-label">Google Forms Link</label><input class="form-control" type="url" id="quiz-url" placeholder="https://forms.gle/…" /></div>
+          <button class="btn btn-secondary" id="quiz-add-btn">Add Quiz</button>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">All Quizzes</h3>
+        <div id="admin-quizzes-list"><div class="empty-state" id="admin-quizzes-empty"><div class="empty-icon">📝</div><h3>No quizzes added yet</h3></div></div>
+      </section>
+
+      <!-- ── EXERCISES ──────────────────────────────────────── -->
+      <section id="section-exercises" class="admin-section fade-in" style="display:none;">
+        <div class="section-header"><h2>Exercises</h2><p>Add exercise links for students to complete online.</p></div>
+        <div class="card card-body" style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1rem;margin-bottom:1rem;">Add Exercise</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="upload-grid">
+            <div class="form-group"><label class="form-label">Exercise Title</label><input class="form-control" type="text" id="ex-title" placeholder="e.g. Practical Exercise 1" /></div>
+            <div class="form-group"><label class="form-label">Class</label><select class="form-control" id="ex-form"><option value="1">Form One</option><option value="2">Form Two</option><option value="3">Form Three</option></select></div>
+          </div>
+          <div class="form-group"><label class="form-label">Description</label><input class="form-control" type="text" id="ex-desc" placeholder="What students need to do" /></div>
+          <div class="form-group"><label class="form-label">Exercise Link</label><input class="form-control" type="url" id="ex-url" placeholder="https://…" /></div>
+          <button class="btn btn-primary" id="ex-add-btn">Add Exercise</button>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">All Exercises</h3>
+        <div id="admin-exercises-list"><div class="empty-state" id="admin-exercises-empty"><div class="empty-icon">💡</div><h3>No exercises added yet</h3></div></div>
+      </section>
+
+      <!-- ── VIDEO CALLS ────────────────────────────────────── -->
+      <section id="section-videocalls" class="admin-section fade-in" style="display:none;">
+        <div class="section-header"><h2>Video Calls</h2><p>Post Google Meet links for scheduled video lessons.</p></div>
+        <div class="card card-body" style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1rem;margin-bottom:1rem;">Add Video Call</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="upload-grid">
+            <div class="form-group"><label class="form-label">Session Title</label><input class="form-control" type="text" id="vc-title" placeholder="e.g. Week 3 Lesson" /></div>
+            <div class="form-group"><label class="form-label">Class</label><select class="form-control" id="vc-form"><option value="1">Form One</option><option value="2">Form Two</option><option value="3">Form Three</option></select></div>
+          </div>
+          <div class="form-group"><label class="form-label">Scheduled Date &amp; Time</label><input class="form-control" type="text" id="vc-time" placeholder="e.g. Monday 14 July 2025, 10:00 AM" /></div>
+          <div class="form-group"><label class="form-label">Google Meet Link</label><input class="form-control" type="url" id="vc-url" placeholder="https://meet.google.com/…" /></div>
+          <button class="btn btn-outline" id="vc-add-btn">Add Video Call</button>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">All Video Calls</h3>
+        <div id="admin-vc-list"><div class="empty-state" id="admin-vc-empty"><div class="empty-icon">📹</div><h3>No video calls added yet</h3></div></div>
+      </section>
+
+      <!-- ── SCORES ─────────────────────────────────────────── -->
+      <section id="section-scores" class="admin-section fade-in" style="display:none;">
+        <div class="section-header">
+          <h2>Quiz Scores</h2>
+          <p>View all quiz scores submitted by students. You can also manually add a score for a student.</p>
+        </div>
+        <!-- Add score manually -->
+        <div class="card card-body" style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1rem;margin-bottom:1rem;">Add Score Manually</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;">
+            <div class="form-group"><label class="form-label">Student ID / UID</label><input class="form-control" type="text" id="sc-uid" placeholder="Firebase UID" /></div>
+            <div class="form-group"><label class="form-label">Student Name</label><input class="form-control" type="text" id="sc-name" placeholder="Full name" /></div>
+            <div class="form-group"><label class="form-label">Quiz Title</label><input class="form-control" type="text" id="sc-quiz" placeholder="e.g. Chapter 1 Quiz" /></div>
+            <div class="form-group"><label class="form-label">Score</label><input class="form-control" type="text" id="sc-score" placeholder="e.g. 85/100" /></div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="sc-add-btn">Save Score</button>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">All Scores</h3>
+        <div class="table-wrap">
+          <table><thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody id="scores-tbody"></tbody></table>
+        </div>
+        <div class="empty-state" id="scores-empty" style="display:none;"><div class="empty-icon">🏆</div><h3>No scores recorded yet</h3></div>
+      </section>
+
+      <!-- ── EXPORT ─────────────────────────────────────────── -->
+      <section id="section-export" class="admin-section fade-in" style="display:none;">
+        <div class="section-header"><h2>Export Data</h2><p>Download student records and quiz scores as CSV or Excel files.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
+          <div class="card card-body">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">👥</div>
+            <h3 style="margin-bottom:0.25rem;">Student Records</h3>
+            <p style="font-size:0.875rem;margin-bottom:1.25rem;">Export a list of all students including their name, class, email address, and registration date.</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="export-students-csv">Download CSV</button>
+              <button class="btn btn-secondary btn-sm" id="export-students-excel">Download Excel</button>
+            </div>
+          </div>
+          <div class="card card-body">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">🏆</div>
+            <h3 style="margin-bottom:0.25rem;">Quiz Scores</h3>
+            <p style="font-size:0.875rem;margin-bottom:1.25rem;">Export all recorded quiz scores including student name, quiz title, score, and submission date.</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="export-scores-csv">Download CSV</button>
+              <button class="btn btn-secondary btn-sm" id="export-scores-excel">Download Excel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script type="module">
+  import { auth, db, storage, ADMIN_EMAIL } from './js/firebase-config.js';
+  import { signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  import {
+    collection, getDocs, addDoc, deleteDoc, doc, getDoc, setDoc, query, orderBy, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+  import { ref, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
+  import { initTheme, toggleTheme, showToast, setLoading, fmtDate, fmtDateTime, formLabel, initials, initSidebar } from './js/utils.js';
+
+  initTheme();
+  window.toggleTheme = toggleTheme;
+
+  // Cache for export
+  let allStudents = [], allScores = [];
+
+  // ── Auth guard ────────────────────────────────────────────
+  onAuthStateChanged(auth, async user => {
+    if (!user) { window.location.href = 'login.html'; return; }
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    if (!snap.exists() || snap.data().role !== 'admin') {
+      showToast('Access denied. Admins only.', 'error');
+      setTimeout(() => window.location.href = 'login.html', 1500);
+      return;
+    }
+    document.getElementById('page-loader').style.display = 'none';
+    document.getElementById('app-layout').style.display  = 'flex';
+    initSidebar();
+    initAdminNav();
+    loadDashboard();
+    loadStudents();
+    loadAdminNotes();
+    loadAdminQuizzes();
+    loadAdminExercises();
+    loadAdminVCalls();
+    loadScores();
+  });
+
+  // ── Navigation ────────────────────────────────────────────
+  window.switchSection = function(name) {
+    document.querySelectorAll('.sidebar-link[data-section]').forEach(b => {
+      b.classList.toggle('active', b.dataset.section === name);
+    });
+    document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+    const el = document.getElementById(`section-${name}`);
+    if (el) el.style.display = 'block';
+    document.getElementById('topbar-title').textContent = { dashboard:'Dashboard', students:'Students', notes:'Notes', quizzes:'Quizzes', exercises:'Exercises', videocalls:'Video Calls', scores:'Quiz Scores', export:'Export Data' }[name] || name;
+  };
+
+  function initAdminNav() {
+    document.querySelectorAll('.sidebar-link[data-section]').forEach(btn => {
+      btn.addEventListener('click', () => switchSection(btn.dataset.section));
+    });
+  }
+
+  document.getElementById('logout-btn').addEventListener('click', async () => {
+    await signOut(auth); window.location.href = 'login.html';
+  });
+
+  // ── Dashboard stats ───────────────────────────────────────
+  async function loadDashboard() {
+    try {
+      const [studSnap, notesSnap, quizSnap, exSnap] = await Promise.all([
+        getDocs(collection(db, 'users')),
+        getDocs(collection(db, 'notes')),
+        getDocs(collection(db, 'quizzes')),
+        getDocs(collection(db, 'exercises')),
+      ]);
+      const students = studSnap.docs.filter(d => d.data().role === 'student');
+      document.getElementById('stat-students').textContent  = students.length;
+      document.getElementById('stat-notes').textContent     = notesSnap.size;
+      document.getElementById('stat-quizzes').textContent   = quizSnap.size;
+      document.getElementById('stat-exercises').textContent = exSnap.size;
+      document.getElementById('stat-f1').textContent = students.filter(d => String(d.data().form) === '1').length;
+      document.getElementById('stat-f2').textContent = students.filter(d => String(d.data().form) === '2').length;
+      document.getElementById('stat-f3').textContent = students.filter(d => String(d.data().form) === '3').length;
+    } catch (e) { /* silent */ }
+  }
+
+  // ── Students ──────────────────────────────────────────────
+  async function loadStudents() {
+    try {
+      const snap = await getDocs(collection(db, 'users'));
+      allStudents = [];
+      snap.forEach(d => { if (d.data().role !== 'admin') allStudents.push({ id: d.id, ...d.data() }); });
+      renderStudents(allStudents);
+    } catch(e) { showToast('Could not load students.', 'error'); }
+  }
+
+  function renderStudents(list) {
+    const tbody = document.getElementById('students-tbody');
+    const empty = document.getElementById('students-empty');
+    const wrap  = document.getElementById('students-table-wrap');
+    if (!list.length) { wrap.style.display='none'; empty.style.display='block'; return; }
+    wrap.style.display='block'; empty.style.display='none';
+    tbody.innerHTML = list.map(s => `
+      <tr>
+        <td>${s.photoURL ? `<img class="td-img" src="${s.photoURL}" alt="${s.name}" />` : `<div class="td-placeholder">${initials(s.name)}</div>`}</td>
+        <td><strong>${s.name}</strong></td>
+        <td><span class="badge badge-purple">${formLabel(s.form)}</span></td>
+        <td style="font-size:0.8rem;">${s.email}</td>
+        <td style="font-size:0.8rem;">${fmtDate(s.createdAt)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}','${s.name}')">Delete</button></td>
+      </tr>`).join('');
+  }
+
+  window.deleteStudent = async function(uid, name) {
+    if (!confirm(`Delete student "${name}"? This will remove their account record from the database.`)) return;
+    try {
+      await deleteDoc(doc(db, 'users', uid));
+      allStudents = allStudents.filter(s => s.id !== uid);
+      renderStudents(allStudents);
+      showToast(`Student "${name}" deleted.`, 'success');
+    } catch(e) { showToast('Could not delete student.', 'error'); }
+  };
+
+  document.getElementById('student-search').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    renderStudents(allStudents.filter(s =>
+      s.name.toLowerCase().includes(q) ||
+      formLabel(s.form).toLowerCase().includes(q) ||
+      (s.email || '').toLowerCase().includes(q)
+    ));
+  });
+
+  // ── Notes ─────────────────────────────────────────────────
+  document.getElementById('note-file').addEventListener('change', e => {
+    const f = e.target.files[0];
+    document.getElementById('note-file-name').textContent = f ? f.name : 'Click to select a file';
+  });
+
+  document.getElementById('note-upload-btn').addEventListener('click', async () => {
+    const title = document.getElementById('note-title').value.trim();
+    const form  = document.getElementById('note-form').value;
+    const file  = document.getElementById('note-file').files[0];
+    const btn   = document.getElementById('note-upload-btn');
+    if (!title || !file) { showToast('Please provide a title and select a file.', 'error'); return; }
+    setLoading(btn, true, 'Uploading…');
+    document.getElementById('note-upload-progress').classList.remove('hidden');
+    try {
+      const ext       = file.name.split('.').pop().toLowerCase();
+      const storageRef = ref(storage, `notes/${Date.now()}-${file.name}`);
+      const task      = uploadBytesResumable(storageRef, file);
+      const fileURL   = await new Promise((res, rej) => {
+        task.on('state_changed', snap => {
+          document.getElementById('note-progress-bar').style.width =
+            Math.round(snap.bytesTransferred / snap.totalBytes * 100) + '%';
+        }, rej, async () => res(await getDownloadURL(task.snapshot.ref)));
+      });
+      await addDoc(collection(db, 'notes'), { title, form: String(form), fileURL, fileType: ext, uploadedAt: serverTimestamp() });
+      showToast('Note uploaded successfully.', 'success');
+      document.getElementById('note-title').value = '';
+      document.getElementById('note-file').value  = '';
+      document.getElementById('note-file-name').textContent = 'Click to select a file';
+      document.getElementById('note-upload-progress').classList.add('hidden');
+      document.getElementById('note-progress-bar').style.width = '0';
+      loadAdminNotes();
+    } catch(e) { showToast('Upload failed: ' + e.message, 'error'); }
+    setLoading(btn, false, 'Upload Note');
+  });
+
+  async function loadAdminNotes() {
+    const grid  = document.getElementById('admin-notes-grid');
+    const empty = document.getElementById('admin-notes-empty');
+    try {
+      const snap = await getDocs(collection(db, 'notes'));
+      if (snap.empty) { empty.style.display='block'; return; }
+      empty.style.display = 'none';
+      const existing = grid.querySelectorAll('.resource-card');
+      existing.forEach(el => el.remove());
+      snap.forEach(d => {
+        const n = d.data();
+        const card = document.createElement('div');
+        card.className = 'card resource-card';
+        const extMap = { pdf:'🔴 PDF', ppt:'🟠 PPT', pptx:'🟠 PPTX', doc:'🔵 DOC', docx:'🔵 DOCX' };
+        card.innerHTML = `
+          <h4>${n.title}</h4>
+          <div class="uploaded-at">${formLabel(n.form)} — ${extMap[n.fileType] || n.fileType?.toUpperCase()}</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
+            <a href="${n.fileURL}" target="_blank" class="btn btn-primary btn-sm">Download</a>
+            <button class="btn btn-danger btn-sm" onclick="deleteNote('${d.id}')">Delete</button>
+          </div>`;
+        grid.appendChild(card);
+      });
+    } catch(e) { /* silent */ }
+  }
+
+  window.deleteNote = async function(id) {
+    if (!confirm('Delete this note?')) return;
+    try { await deleteDoc(doc(db, 'notes', id)); loadAdminNotes(); showToast('Note deleted.', 'success'); }
+    catch(e) { showToast('Could not delete note.', 'error'); }
+  };
+
+  // ── Quizzes ───────────────────────────────────────────────
+  document.getElementById('quiz-add-btn').addEventListener('click', async () => {
+    const title = document.getElementById('quiz-title').value.trim();
+    const form  = document.getElementById('quiz-form').value;
+    const desc  = document.getElementById('quiz-desc').value.trim();
+    const url   = document.getElementById('quiz-url').value.trim();
+    if (!title || !url) { showToast('Title and Google Forms link are required.', 'error'); return; }
+    try {
+      await addDoc(collection(db, 'quizzes'), { title, form: String(form), description: desc, googleFormURL: url, createdAt: serverTimestamp() });
+      showToast('Quiz added.', 'success');
+      document.getElementById('quiz-title').value = '';
+      document.getElementById('quiz-desc').value  = '';
+      document.getElementById('quiz-url').value   = '';
+      loadAdminQuizzes();
+    } catch(e) { showToast('Failed to add quiz.', 'error'); }
+  });
+
+  async function loadAdminQuizzes() {
+    const list  = document.getElementById('admin-quizzes-list');
+    const empty = document.getElementById('admin-quizzes-empty');
+    try {
+      const snap = await getDocs(collection(db, 'quizzes'));
+      if (snap.empty) { empty.style.display='block'; return; }
+      empty.style.display = 'none';
+      let html = '';
+      snap.forEach(d => {
+        const q = d.data();
+        html += `<div class="card quiz-card" style="margin-bottom:0.75rem;">
+          <div class="quiz-icon">📝</div>
+          <div class="quiz-info"><h4>${q.title}</h4><p>${formLabel(q.form)} — ${q.description || ''}</p><a href="${q.googleFormURL}" target="_blank" style="font-size:0.8rem;color:var(--purple);">Open form →</a></div>
+          <button class="btn btn-danger btn-sm" style="flex-shrink:0;margin-left:auto;" onclick="deleteItem('quizzes','${d.id}',loadAdminQuizzes)">Delete</button>
+        </div>`;
+      });
+      list.innerHTML = html + empty.outerHTML;
+    } catch(e) { /* silent */ }
+  }
+
+  // ── Exercises ─────────────────────────────────────────────
+  document.getElementById('ex-add-btn').addEventListener('click', async () => {
+    const title = document.getElementById('ex-title').value.trim();
+    const form  = document.getElementById('ex-form').value;
+    const desc  = document.getElementById('ex-desc').value.trim();
+    const url   = document.getElementById('ex-url').value.trim();
+    if (!title || !url) { showToast('Title and link are required.', 'error'); return; }
+    try {
+      await addDoc(collection(db, 'exercises'), { title, form: String(form), description: desc, url, createdAt: serverTimestamp() });
+      showToast('Exercise added.', 'success');
+      document.getElementById('ex-title').value = '';
+      document.getElementById('ex-desc').value  = '';
+      document.getElementById('ex-url').value   = '';
+      loadAdminExercises();
+    } catch(e) { showToast('Failed to add exercise.', 'error'); }
+  });
+
+  async function loadAdminExercises() {
+    const list  = document.getElementById('admin-exercises-list');
+    const empty = document.getElementById('admin-exercises-empty');
+    try {
+      const snap = await getDocs(collection(db, 'exercises'));
+      if (snap.empty) { empty.style.display='block'; return; }
+      empty.style.display = 'none';
+      let html = '';
+      snap.forEach(d => {
+        const ex = d.data();
+        html += `<div class="card quiz-card" style="margin-bottom:0.75rem;">
+          <div class="quiz-icon" style="background:rgba(56,161,105,0.12);">💡</div>
+          <div class="quiz-info"><h4>${ex.title}</h4><p>${formLabel(ex.form)} — ${ex.description || ''}</p></div>
+          <button class="btn btn-danger btn-sm" style="flex-shrink:0;margin-left:auto;" onclick="deleteItem('exercises','${d.id}',loadAdminExercises)">Delete</button>
+        </div>`;
+      });
+      list.innerHTML = html + empty.outerHTML;
+    } catch(e) { /* silent */ }
+  }
+
+  // ── Video Calls ───────────────────────────────────────────
+  document.getElementById('vc-add-btn').addEventListener('click', async () => {
+    const title = document.getElementById('vc-title').value.trim();
+    const form  = document.getElementById('vc-form').value;
+    const time  = document.getElementById('vc-time').value.trim();
+    const url   = document.getElementById('vc-url').value.trim();
+    if (!title || !url) { showToast('Title and Google Meet link are required.', 'error'); return; }
+    try {
+      await addDoc(collection(db, 'videocalls'), { title, form: String(form), scheduledTime: time, meetURL: url, createdAt: serverTimestamp() });
+      showToast('Video call added.', 'success');
+      document.getElementById('vc-title').value = '';
+      document.getElementById('vc-time').value  = '';
+      document.getElementById('vc-url').value   = '';
+      loadAdminVCalls();
+    } catch(e) { showToast('Failed to add video call.', 'error'); }
+  });
+
+  async function loadAdminVCalls() {
+    const list  = document.getElementById('admin-vc-list');
+    const empty = document.getElementById('admin-vc-empty');
+    try {
+      const snap = await getDocs(collection(db, 'videocalls'));
+      if (snap.empty) { empty.style.display='block'; return; }
+      empty.style.display = 'none';
+      let html = '';
+      snap.forEach(d => {
+        const vc = d.data();
+        html += `<div class="card quiz-card" style="margin-bottom:0.75rem;">
+          <div class="quiz-icon" style="background:rgba(66,153,225,0.12);">📹</div>
+          <div class="quiz-info"><h4>${vc.title}</h4><p>${formLabel(vc.form)} — ${vc.scheduledTime || 'No time set'}</p><a href="${vc.meetURL}" target="_blank" style="font-size:0.8rem;color:var(--purple);">Join link →</a></div>
+          <button class="btn btn-danger btn-sm" style="flex-shrink:0;margin-left:auto;" onclick="deleteItem('videocalls','${d.id}',loadAdminVCalls)">Delete</button>
+        </div>`;
+      });
+      list.innerHTML = html + empty.outerHTML;
+    } catch(e) { /* silent */ }
+  }
+
+  // Shared delete
+  window.deleteItem = async function(collectionName, id, reload) {
+    if (!confirm('Delete this item?')) return;
+    try { await deleteDoc(doc(db, collectionName, id)); reload(); showToast('Deleted successfully.', 'success'); }
+    catch(e) { showToast('Could not delete item.', 'error'); }
+  };
+  // Make loaders globally accessible for onclick handlers
+  window.loadAdminQuizzes    = loadAdminQuizzes;
+  window.loadAdminExercises  = loadAdminExercises;
+  window.loadAdminVCalls     = loadAdminVCalls;
+
+  // ── Scores ────────────────────────────────────────────────
+  document.getElementById('sc-add-btn').addEventListener('click', async () => {
+    const uid   = document.getElementById('sc-uid').value.trim();
+    const name  = document.getElementById('sc-name').value.trim();
+    const quiz  = document.getElementById('sc-quiz').value.trim();
+    const score = document.getElementById('sc-score').value.trim();
+    if (!name || !quiz || !score) { showToast('Name, quiz title, and score are required.', 'error'); return; }
+    try {
+      await addDoc(collection(db, 'scores'), { studentId: uid, studentName: name, quizTitle: quiz, score, submittedAt: serverTimestamp() });
+      showToast('Score saved.', 'success');
+      document.getElementById('sc-uid').value   = '';
+      document.getElementById('sc-name').value  = '';
+      document.getElementById('sc-quiz').value  = '';
+      document.getElementById('sc-score').value = '';
+      loadScores();
+    } catch(e) { showToast('Failed to save score.', 'error'); }
+  });
+
+  async function loadScores() {
+    const tbody = document.getElementById('scores-tbody');
+    const empty = document.getElementById('scores-empty');
+    try {
+      const snap = await getDocs(collection(db, 'scores'));
+      allScores = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (!allScores.length) { empty.style.display='block'; tbody.innerHTML=''; return; }
+      empty.style.display = 'none';
+      tbody.innerHTML = allScores.map(s => `
+        <tr>
+          <td><strong>${s.studentName || '—'}</strong></td>
+          <td>${s.quizTitle || '—'}</td>
+          <td><span class="badge badge-purple">${s.score ?? '—'}</span></td>
+          <td style="font-size:0.8rem;">${fmtDateTime(s.submittedAt)}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteItem('scores','${s.id}',loadScores)">Delete</button></td>
+        </tr>`).join('');
+      window.loadScores = loadScores;
+    } catch(e) { /* silent */ }
+  }
+
+  // ── Export ────────────────────────────────────────────────
+  function toCSV(headers, rows) {
+    const escape = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+    return [headers, ...rows].map(r => r.map(escape).join(',')).join('\n');
+  }
+
+  function downloadFile(content, filename, mime) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+    a.download = filename;
+    a.click();
+  }
+
+  document.getElementById('export-students-csv').addEventListener('click', () => {
+    if (!allStudents.length) { showToast('No students to export.', 'error'); return; }
+    const csv = toCSV(
+      ['Name','Class','Email','Registered'],
+      allStudents.map(s => [s.name, formLabel(s.form), s.email, fmtDate(s.createdAt)])
+    );
+    downloadFile(csv, 'students.csv', 'text/csv');
+    showToast('Students CSV downloaded.', 'success');
+  });
+
+  document.getElementById('export-students-excel').addEventListener('click', () => {
+    if (!allStudents.length) { showToast('No students to export.', 'error'); return; }
+    const ws = XLSX.utils.aoa_to_sheet([
+      ['Name','Class','Email','Registered'],
+      ...allStudents.map(s => [s.name, formLabel(s.form), s.email, fmtDate(s.createdAt)])
+    ]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Students');
+    XLSX.writeFile(wb, 'students.xlsx');
+    showToast('Students Excel downloaded.', 'success');
+  });
+
+  document.getElementById('export-scores-csv').addEventListener('click', () => {
+    if (!allScores.length) { showToast('No scores to export.', 'error'); return; }
+    const csv = toCSV(
+      ['Student Name','Quiz','Score','Date'],
+      allScores.map(s => [s.studentName, s.quizTitle, s.score, fmtDateTime(s.submittedAt)])
+    );
+    downloadFile(csv, 'scores.csv', 'text/csv');
+    showToast('Scores CSV downloaded.', 'success');
+  });
+
+  document.getElementById('export-scores-excel').addEventListener('click', () => {
+    if (!allScores.length) { showToast('No scores to export.', 'error'); return; }
+    const ws = XLSX.utils.aoa_to_sheet([
+      ['Student Name','Quiz','Score','Date'],
+      ...allScores.map(s => [s.studentName, s.quizTitle, s.score, fmtDateTime(s.submittedAt)])
+    ]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Scores');
+    XLSX.writeFile(wb, 'scores.xlsx');
+    showToast('Scores Excel downloaded.', 'success');
+  });
+</script>
+
+<style>
+  @media(max-width:640px) { .upload-grid { grid-template-columns: 1fr !important; } }
+</style>
+</body>
+</html>

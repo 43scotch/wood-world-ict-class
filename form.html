@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Class — Wood World ICT</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- Page loader -->
+<div class="page-loader" id="page-loader">
+  <div class="big-spinner"></div>
+  <div style="color:var(--text-muted);font-size:0.9rem;">Loading your class…</div>
+</div>
+
+<div class="app-layout" id="app-layout" style="display:none;">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-icon">💻</div>
+        Wood World ICT
+      </div>
+      <div class="sidebar-user">
+        <img id="sidebar-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='22' fill='%23fff' opacity='.5'/%3E%3Ccircle cx='50' cy='90' r='35' fill='%23fff' opacity='.3'/%3E%3C/svg%3E" alt="Avatar" />
+        <div class="sidebar-user-info">
+          <div class="name" id="sidebar-name">Loading…</div>
+          <div class="form-badge" id="sidebar-form"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">Learning</div>
+      <button class="sidebar-link active" data-section="notes">
+        <span class="icon">📄</span> Notes
+      </button>
+      <button class="sidebar-link" data-section="quiz">
+        <span class="icon">📝</span> Quizzes
+      </button>
+      <button class="sidebar-link" data-section="exercises">
+        <span class="icon">💡</span> Exercises
+      </button>
+      <button class="sidebar-link" data-section="videocall">
+        <span class="icon">📹</span> Video Lessons
+      </button>
+
+      <div class="sidebar-section-title" style="margin-top:1rem;">Account</div>
+      <a class="sidebar-link" href="profile.html">
+        <span class="icon">👤</span> My Profile
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" onclick="toggleTheme()" style="border-radius:var(--radius);width:100%;justify-content:flex-start;gap:0.5rem;padding:0.6rem 0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:0.875rem;">
+        🌙 Toggle Dark Mode
+      </button>
+      <button class="sidebar-link" id="logout-btn" style="color:rgba(255,100,100,0.85);">
+        <span class="icon">🚪</span> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ── Main Content ─────────────────────────────────────── -->
+  <main class="main-content">
+    <div class="main-topbar">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <span class="main-topbar-title" id="topbar-title">My Class</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <img id="topbar-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='22' fill='%23804A8A' opacity='.4'/%3E%3C/svg%3E" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--purple);" />
+      </div>
+    </div>
+
+    <div class="main-body">
+
+      <!-- NOTES SECTION -->
+      <section id="section-notes" class="section fade-in">
+        <div class="section-header">
+          <h2>Study Notes</h2>
+          <p>Download notes uploaded by your teacher. Click the download button to save a file.</p>
+        </div>
+        <div class="resource-grid" id="notes-grid">
+          <div class="empty-state" id="notes-empty" style="grid-column:1/-1;">
+            <div class="empty-icon">📂</div>
+            <h3>No notes uploaded yet</h3>
+            <p>Your teacher hasn't uploaded any notes for your class yet. Check back soon.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ SECTION -->
+      <section id="section-quiz" class="section fade-in" style="display:none;">
+        <div class="section-header">
+          <h2>Quizzes</h2>
+          <p>Click "Start Quiz" to open the Google Form quiz in a new tab. Complete it carefully — your teacher will review your responses.</p>
+        </div>
+        <div id="quiz-list">
+          <div class="empty-state" id="quiz-empty">
+            <div class="empty-icon">📝</div>
+            <h3>No quizzes available yet</h3>
+            <p>Your teacher hasn't added any quizzes for your class yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXERCISES SECTION -->
+      <section id="section-exercises" class="section fade-in" style="display:none;">
+        <div class="section-header">
+          <h2>Exercises</h2>
+          <p>Complete each exercise online using the link provided. Your teacher will monitor your submissions.</p>
+        </div>
+        <div id="exercises-list">
+          <div class="empty-state" id="exercises-empty">
+            <div class="empty-icon">💡</div>
+            <h3>No exercises available yet</h3>
+            <p>Your teacher hasn't uploaded any exercises for your class yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO CALL SECTION -->
+      <section id="section-videocall" class="section fade-in" style="display:none;">
+        <div class="section-header">
+          <h2>Video Lessons</h2>
+          <p>Join scheduled Google Meet video lessons. Make sure you have a stable internet connection before joining.</p>
+        </div>
+        <div id="vc-list">
+          <div class="empty-state" id="vc-empty">
+            <div class="empty-icon">📹</div>
+            <h3>No video lessons scheduled</h3>
+            <p>Your teacher hasn't scheduled any video lessons yet.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script type="module">
+  import { auth, db } from './js/firebase-config.js';
+  import { signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  import { doc, getDoc, collection, getDocs, query, where, orderBy } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+  import { initTheme, toggleTheme, showToast, fmtDate, fmtDateTime, formLabel, initSidebar } from './js/utils.js';
+
+  initTheme();
+  window.toggleTheme = toggleTheme;
+
+  // Get form number from URL
+  const params = new URLSearchParams(window.location.search);
+  const formNum = params.get('form');
+
+  onAuthStateChanged(auth, async user => {
+    if (!user) { window.location.href = 'login.html'; return; }
+
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    if (!snap.exists()) { window.location.href = 'login.html'; return; }
+    const profile = snap.data();
+
+    // Admin redirect
+    if (profile.role === 'admin') { window.location.href = 'admin.html'; return; }
+
+    // Form access control — redirect if wrong form
+    if (String(profile.form) !== String(formNum)) {
+      showToast('You can only access your registered class.', 'error');
+      setTimeout(() => { window.location.href = `form.html?form=${profile.form}`; }, 1200);
+      return;
+    }
+
+    // Populate UI
+    const label = formLabel(formNum);
+    document.title = `${label} — Wood World ICT`;
+    document.getElementById('sidebar-name').textContent  = profile.name;
+    document.getElementById('sidebar-form').textContent  = label;
+    document.getElementById('topbar-title').textContent  = label;
+
+    if (profile.photoURL) {
+      document.getElementById('sidebar-avatar').src = profile.photoURL;
+      document.getElementById('topbar-avatar').src  = profile.photoURL;
+    }
+
+    // Show layout
+    document.getElementById('page-loader').style.display = 'none';
+    document.getElementById('app-layout').style.display  = 'flex';
+
+    initSidebar();
+    initSidebarNav();
+    loadNotes(formNum);
+    loadQuizzes(formNum);
+    loadExercises(formNum);
+    loadVideoCalls(formNum);
+  });
+
+  // Sidebar navigation
+  function initSidebarNav() {
+    document.querySelectorAll('.sidebar-link[data-section]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar-link[data-section]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const sec = btn.dataset.section;
+        document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+        document.getElementById(`section-${sec}`).style.display = 'block';
+      });
+    });
+  }
+
+  // Logout
+  document.getElementById('logout-btn').addEventListener('click', async () => {
+    await signOut(auth);
+    window.location.href = 'login.html';
+  });
+
+  // ── NOTES ────────────────────────────────────────────────────
+  async function loadNotes(form) {
+    const grid  = document.getElementById('notes-grid');
+    const empty = document.getElementById('notes-empty');
+    try {
+      const q    = query(collection(db, 'notes'), where('form', '==', String(form)));
+      const snap = await getDocs(q);
+      if (snap.empty) return;
+      empty.style.display = 'none';
+      snap.forEach(d => {
+        const n = d.data();
+        const card = document.createElement('div');
+        card.className = 'card card-hover resource-card';
+        const iconMap = { pdf:'🔴', ppt:'🟠', pptx:'🟠', doc:'🔵', docx:'🔵' };
+        const ext = (n.fileType || '').toLowerCase();
+        const icon = iconMap[ext] || '📄';
+        const typeCls = { pdf:'file-pdf', ppt:'file-ppt', pptx:'file-ppt', doc:'file-word', docx:'file-word' }[ext] || 'file-link';
+        card.innerHTML = `
+          <div class="file-type-icon ${typeCls}">${icon}</div>
+          <h4>${n.title || 'Untitled'}</h4>
+          <div class="uploaded-at">Uploaded: ${fmtDate(n.uploadedAt)}</div>
+          <a href="${n.fileURL}" target="_blank" download class="btn btn-primary btn-sm">Download ${(ext || 'file').toUpperCase()}</a>`;
+        grid.appendChild(card);
+      });
+    } catch (err) { showToast('Could not load notes.', 'error'); }
+  }
+
+  // ── QUIZZES ───────────────────────────────────────────────────
+  async function loadQuizzes(form) {
+    const list  = document.getElementById('quiz-list');
+    const empty = document.getElementById('quiz-empty');
+    try {
+      const q    = query(collection(db, 'quizzes'), where('form', '==', String(form)));
+      const snap = await getDocs(q);
+      if (snap.empty) return;
+      empty.style.display = 'none';
+      snap.forEach(d => {
+        const item = d.data();
+        const card = document.createElement('div');
+        card.className = 'card quiz-card mb-2';
+        card.style.marginBottom = '0.75rem';
+        card.innerHTML = `
+          <div class="quiz-icon">📝</div>
+          <div class="quiz-info">
+            <h4>${item.title || 'Quiz'}</h4>
+            <p>${item.description || 'Click the button to start this quiz.'}</p>
+          </div>
+          <a href="${item.googleFormURL}" target="_blank" class="btn btn-secondary btn-sm" style="flex-shrink:0;margin-left:auto;">Start Quiz →</a>`;
+        list.appendChild(card);
+      });
+    } catch (err) { showToast('Could not load quizzes.', 'error'); }
+  }
+
+  // ── EXERCISES ────────────────────────────────────────────────
+  async function loadExercises(form) {
+    const list  = document.getElementById('exercises-list');
+    const empty = document.getElementById('exercises-empty');
+    try {
+      const q    = query(collection(db, 'exercises'), where('form', '==', String(form)));
+      const snap = await getDocs(q);
+      if (snap.empty) return;
+      empty.style.display = 'none';
+      snap.forEach(d => {
+        const item = d.data();
+        const card = document.createElement('div');
+        card.className = 'card quiz-card';
+        card.style.marginBottom = '0.75rem';
+        card.innerHTML = `
+          <div class="quiz-icon" style="background:rgba(56,161,105,0.12);">💡</div>
+          <div class="quiz-info">
+            <h4>${item.title || 'Exercise'}</h4>
+            <p>${item.description || 'Complete this exercise using the link below.'}</p>
+          </div>
+          <a href="${item.url}" target="_blank" class="btn btn-primary btn-sm" style="flex-shrink:0;margin-left:auto;">Open Exercise →</a>`;
+        list.appendChild(card);
+      });
+    } catch (err) { showToast('Could not load exercises.', 'error'); }
+  }
+
+  // ── VIDEO CALLS ───────────────────────────────────────────────
+  async function loadVideoCalls(form) {
+    const list  = document.getElementById('vc-list');
+    const empty = document.getElementById('vc-empty');
+    try {
+      const q    = query(collection(db, 'videocalls'), where('form', '==', String(form)));
+      const snap = await getDocs(q);
+      if (snap.empty) return;
+      empty.style.display = 'none';
+      snap.forEach(d => {
+        const item = d.data();
+        const card = document.createElement('div');
+        card.className = 'card quiz-card';
+        card.style.marginBottom = '0.75rem';
+        card.innerHTML = `
+          <div class="quiz-icon" style="background:rgba(66,153,225,0.12);">📹</div>
+          <div class="quiz-info">
+            <h4>${item.title || 'Video Lesson'}</h4>
+            <p>Scheduled: <strong>${item.scheduledTime || 'See teacher announcement'}</strong></p>
+          </div>
+          <a href="${item.meetURL}" target="_blank" class="btn btn-outline btn-sm" style="flex-shrink:0;margin-left:auto;white-space:nowrap;">Join Meeting →</a>`;
+        list.appendChild(card);
+      });
+    } catch (err) { showToast('Could not load video lessons.', 'error'); }
+  }
+</script>
+</body>
+</html>

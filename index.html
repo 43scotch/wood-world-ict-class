@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wood World ICT Class</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-icon">💻</span>
+      Wood World ICT
+    </a>
+    <nav class="navbar-links">
+      <a href="#about">About</a>
+      <a href="#forms">Classes</a>
+      <a href="#teacher">Teacher</a>
+    </nav>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu">
+    <a href="#about">About</a>
+    <a href="#forms">Classes</a>
+    <a href="#teacher">Teacher</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<!-- ── Hero ───────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg-shapes">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-shape hero-shape-3"></div>
+  </div>
+  <div class="container" style="width:100%">
+    <div class="hero-content fade-in">
+      <div class="hero-eyebrow">💻 Excellence in Technology Education</div>
+      <h1>Wood World<br><span>ICT Class</span></h1>
+      <p class="subtitle">Your complete digital classroom. Download notes, take quizzes, complete exercises, and join live video lessons — all in one secure portal.</p>
+      <div class="hero-actions">
+        <a href="login.html" class="btn btn-secondary btn-lg">Student Login →</a>
+        <a href="register.html" class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(8px)">Register Account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats ───────────────────────────────────────────── -->
+<section style="background:var(--cream-mid); padding:0.5rem 0;">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Form Classes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Notes</div>
+        <div class="stat-label">PDF, PPT & Word Downloads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Quizzes</div>
+        <div class="stat-label">Google Forms Integration</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Live</div>
+        <div class="stat-label">Google Meet Video Lessons</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── About ───────────────────────────────────────────── -->
+<section id="about" style="padding:4rem 0;">
+  <div class="container">
+    <div class="text-center" style="max-width:600px;margin:0 auto 3rem;">
+      <h2 style="font-size:2rem;margin-bottom:0.5rem;">Everything you need to learn ICT</h2>
+      <p>A structured digital portal designed specifically for secondary school ICT students — organised by form class, with a complete set of learning resources.</p>
+    </div>
+    <div class="form-cards">
+      <div class="card card-hover" style="padding:1.75rem;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.75rem;">📄</div>
+        <h3 style="margin-bottom:0.4rem;">Study Notes</h3>
+        <p style="font-size:0.875rem;">Download PDF, PowerPoint and Word notes uploaded directly by your teacher for each topic.</p>
+      </div>
+      <div class="card card-hover" style="padding:1.75rem;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.75rem;">📝</div>
+        <h3 style="margin-bottom:0.4rem;">Quizzes</h3>
+        <p style="font-size:0.875rem;">Complete Google Forms quizzes set by your teacher. Your scores are recorded and reviewed.</p>
+      </div>
+      <div class="card card-hover" style="padding:1.75rem;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.75rem;">💡</div>
+        <h3 style="margin-bottom:0.4rem;">Exercises</h3>
+        <p style="font-size:0.875rem;">Practical exercises and assignments submitted and tracked online by your teacher.</p>
+      </div>
+      <div class="card card-hover" style="padding:1.75rem;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.75rem;">📹</div>
+        <h3 style="margin-bottom:0.4rem;">Video Lessons</h3>
+        <p style="font-size:0.875rem;">Join scheduled Google Meet video call sessions with your teacher directly from the portal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Classes ─────────────────────────────────────────── -->
+<section id="forms" style="padding:4rem 0;background:var(--cream-mid);">
+  <div class="container">
+    <div class="text-center" style="max-width:600px;margin:0 auto 2.5rem;">
+      <h2 style="font-size:2rem;margin-bottom:0.5rem;">Select Your Class</h2>
+      <p>Each form class has its own dedicated space with notes, quizzes, exercises, and video lessons. You can only access the class you registered in.</p>
+    </div>
+    <div class="form-cards">
+      <div class="card card-hover form-card form-card-1">
+        <div class="form-icon">📘</div>
+        <h3>Form One</h3>
+        <p>Introduction to computers, hardware, software, and basic ICT concepts.</p>
+        <a href="login.html" class="btn btn-outline">Access Form One</a>
+      </div>
+      <div class="card card-hover form-card form-card-2">
+        <div class="form-icon">📗</div>
+        <h3>Form Two</h3>
+        <p>Word processing, spreadsheets, internet basics, and digital communication.</p>
+        <a href="login.html" class="btn btn-secondary">Access Form Two</a>
+      </div>
+      <div class="card card-hover form-card form-card-3">
+        <div class="form-icon">📙</div>
+        <h3>Form Three</h3>
+        <p>Programming fundamentals, databases, networking, and advanced ICT skills.</p>
+        <a href="login.html" class="btn btn-primary">Access Form Three</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Teacher Profile ─────────────────────────────────── -->
+<section id="teacher" style="padding:4rem 0;">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:2rem;">
+      <h2 style="font-size:2rem;">Meet Your Teacher</h2>
+    </div>
+    <div class="card" style="max-width:700px;margin:0 auto;">
+      <div class="teacher-profile">
+        <div class="teacher-avatar">MW</div>
+        <div class="teacher-info">
+          <h3>Callistus Kofi Gana</h3>
+          <div class="role">ICT Teacher &amp; Portal Administrator</div>
+          <p>Callistus Kofi Gana, popularly known as Scotch, is a forward-thinking ICT educator, mentor, and technology enthusiast dedicated to nurturing the next generation of digital innovators. With a strong passion for teaching and educational technology, he empowers students to develop essential ICT competencies, problem-solving skills, creativity, and responsible digital citizenship. Through the Wood World ICT Class platform, he delivers high-quality lesson notes, engaging quizzes, practical exercises, learning materials, and live online classes, creating an interactive and supportive learning environment for students in Forms 1, 2, and 3.
+
+</p>
+          <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span class="badge badge-purple">Form One</span>
+            <span class="badge badge-orange">Form Two</span>
+            <span class="badge badge-purple">Form Three</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────── -->
+<footer style="background:var(--dark-purple);color:rgba(255,255,255,0.7);padding:2rem 0;text-align:center;">
+  <div class="container">
+    <div style="font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:0.5rem;">💻 Wood World ICT Class</div>
+    <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);">&copy; 2025 Wood World ICT Class. All rights reserved.</p>
+    <div style="margin-top:1rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+      <a href="login.html" style="color:rgba(255,255,255,0.7);font-size:0.85rem;">Student Login</a>
+      <a href="register.html" style="color:rgba(255,255,255,0.7);font-size:0.85rem;">Register</a>
+      <a href="admin.html" style="color:rgba(255,255,255,0.7);font-size:0.85rem;">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script type="module">
+  import { initTheme, toggleTheme, initHamburger } from './js/utils.js';
+  initTheme();
+  initHamburger();
+  window.toggleTheme = toggleTheme;
+
+  // Animate elements on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('fade-in');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.card, .stat-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
